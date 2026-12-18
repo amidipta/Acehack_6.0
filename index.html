@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111116" />
+    <meta
+      name="description"
+      content="A new chapter, a new world, a new story. Something is cooking for The Sixth Edition."
+    />
+    <title>Something Is Cooking — The Sixth Edition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Yellowtail&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://fonts.cdnfonts.com/css/pricedown" />
+    <link rel="stylesheet" href="./css/variables.css" />
+    <link rel="stylesheet" href="./css/hackhers.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#prologue">Skip to content</a>
+
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Primary sections">
+        <a class="nav-brand" href="#prologue">EDITION VI</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span><span></span>
+        </button>
+        <div class="nav-links" id="nav-links">
+          <a href="#prologue">Prologue</a>
+          <a href="#sixth-edition">Sixth Edition</a>
+          <a href="#coming-soon">Coming Soon</a>
+        </div>
+        <a class="nav-cta" href="#coming-soon">Stay Tuned</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="prologue" aria-labelledby="hero-title">
+        <div class="hero-atmosphere" aria-hidden="true">
+          <div class="city-glow glow-one"></div>
+          <div class="city-glow glow-two"></div>
+        </div>
+
+        <div class="hero-lockup">
+          <span class="script-label">Coming Soon</span>
+          <h1 id="hero-title">SOMETHING<br />IS COOKING<span>.</span></h1>
+          <p class="hero-subtitle">A NEW CHAPTER. A NEW WORLD. A NEW STORY.</p>
+        </div>
+
+        <a class="button hero-button" href="#coming-soon">Stay Tuned</a>
+        <a class="scroll-hint" href="#sixth-edition" aria-label="Explore The Sixth Edition">
+          <span></span>
+        </a>
+      </section>
+
+      <section class="edition section-screen" id="sixth-edition" aria-labelledby="edition-title">
+        <div class="edition-heading">
+          <span class="script-label">Next Chapter</span>
+          <h2 id="edition-title">THE SIXTH<br />EDITION<span>.</span></h2>
+        </div>
+
+        <div class="edition-content">
+          <p class="edition-copy">
+            <strong>Five eras</strong> shaped the streets before tonight. What comes next
+            <strong>rewrites the entire skyline</strong>—unannounced, unmistakable, and already in
+            motion.
+          </p>
+          <div class="edition-stats">
+            <h3>Before tonight we had...</h3>
+            <div class="stat-grid">
+              <div class="stat"><strong class="counter" data-target="5">5</strong><span>Eras</span></div>
+              <div class="stat"><strong class="counter" data-target="1">1</strong><span>New World</span></div>
+              <div class="stat"><strong class="counter" data-target="1">1</strong><span>New Story</span></div>
+            </div>
+          </div>
+        </div>
+
+        <ul class="edition-beats">
+          <li class="edition-beat is-open">
+            <button type="button" class="beat-toggle" aria-expanded="true">
+              <span>A NEW WORLD</span><span aria-hidden="true"></span>
+            </button>
+            <p>
+              Oceanfront neon dusk collides with towering concrete canyons to set the stage for a
+              completely new chapter.
+            </p>
+          </li>
+          <li class="edition-beat">
+            <button type="button" class="beat-toggle" aria-expanded="false">
+              <span>A NEW STORY</span><span aria-hidden="true"></span>
+            </button>
+            <p>
+              No names revealed. No dates shared. Only the clear signal that something huge is
+              quietly coming together.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="finale section-screen" id="coming-soon" aria-labelledby="finale-title">
+        <div class="finale-atmosphere" aria-hidden="true">
+          <div class="finale-glow"></div>
+          <div class="finale-cityline">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="finale-content">
+          <span class="script-label">The Sixth Edition</span>
+          <h2 id="finale-title">SOMETHING BIG<br />IS ON THE WAY<span>.</span></h2>
+          <p>STAY TUNED.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>THE SIXTH EDITION <i>·</i> COMING SOON</span>
+      <a href="#prologue">Back to top ↑</a>
+    </footer>
+
+    <script>
+      const menuButton = document.querySelector('.menu-toggle');
+      const navLinks = document.querySelector('.nav-links');
+      const beatItems = [...document.querySelectorAll('.edition-beat')];
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
+        menuButton.setAttribute('aria-expanded', String(!isOpen));
+        navLinks.classList.toggle('is-open', !isOpen);
+      });
+
+      navLinks.addEventListener('click', (event) => {
+        if (event.target.closest('a')) {
+          menuButton.setAttribute('aria-expanded', 'false');
+          navLinks.classList.remove('is-open');
+        }
+      });
+
+      beatItems.forEach((item) => {
+        const button = item.querySelector('.beat-toggle');
+        button.addEventListener('click', () => {
+          const willOpen = !item.classList.contains('is-open');
+          beatItems.forEach((beat) => {
+            beat.classList.remove('is-open');
+            beat.querySelector('.beat-toggle').setAttribute('aria-expanded', 'false');
+          });
+          if (willOpen) {
+            item.classList.add('is-open');
+            button.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+
+      const counters = document.querySelectorAll('.counter');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        counters.forEach((counter) => {
+          counter.textContent = counter.dataset.target;
+        });
+      } else {
+        const counterObserver = new IntersectionObserver((entries, observer) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            observer.unobserve(entry.target);
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+            const start = performance.now();
+            const tick = (now) => {
+              const progress = Math.min(1, (now - start) / 1000);
+              counter.textContent = String(Math.round(target * progress));
+              if (progress < 1) requestAnimationFrame(tick);
+            };
+            requestAnimationFrame(tick);
+          });
+        });
+        counters.forEach((counter) => {
+          counter.textContent = '0';
+          counterObserver.observe(counter);
+        });
+      }
+    </script>
+  </body>
+</html>
